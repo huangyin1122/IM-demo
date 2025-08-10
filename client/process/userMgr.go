@@ -3,10 +3,11 @@ package process
 import (
 	"encoding/json"
 	"fmt"
-	"go_code/tcp-net/work02/client/model"
-	message "go_code/tcp-net/work02/common"
-	"go_code/tcp-net/work02/sever/process"
 	"sync"
+
+	"github.com/huangyin1122/IM-demo.git/client/model"
+	message "github.com/huangyin1122/IM-demo.git/common"
+	"github.com/huangyin1122/IM-demo.git/sever/process"
 )
 
 // 客户端维护一个全局map变量来维护在线用户信息

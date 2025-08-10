@@ -3,8 +3,9 @@ package process
 import (
 	"encoding/json"
 	"fmt"
-	message "go_code/tcp-net/work02/common"
-	"go_code/tcp-net/work02/utils"
+
+	message "github.com/huangyin1122/IM-demo.git/common"
+	"github.com/huangyin1122/IM-demo.git/utils"
 )
 
 type SmsProcess struct {

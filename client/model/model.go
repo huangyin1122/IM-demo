@@ -1,10 +1,12 @@
 package model
-import(
+
+import (
 	"net"
-	"go_code/tcp-net/work02/common"
+
+	message "github.com/huangyin1122/IM-demo.git/common"
 )
 
-type CurUser struct{
+type CurUser struct {
 	message.User
 	Conn net.Conn
 }

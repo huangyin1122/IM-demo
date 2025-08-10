@@ -2,7 +2,8 @@ package main
 
 import (
 	"fmt"
-	"go_code/tcp-net/work02/client/process"
+
+	"github.com/huangyin1122/IM-demo.git/client/process"
 )
 
 var userId int

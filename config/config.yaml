@@ -1,0 +1,9 @@
+# config.yaml
+server:
+  port: 8889  # 服务器端口
+redis:
+  addr: "localhost:6379"  # Redis地址
+  password: ""            # Redis密码
+  db: 0                   # Redis数据库编号
+mysql:
+  dsn: "root:123456@tcp(localhost:3306)/im_db?charset=utf8mb4"  # MySQL连接信息
