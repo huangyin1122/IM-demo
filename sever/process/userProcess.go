@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"net"
 
-	message "github.com/huangyin1122/IM-demo.git/common"
+	"github.com/huangyin1122/IM-demo.git/common"
 	"github.com/huangyin1122/IM-demo.git/sever/model"
 	"github.com/huangyin1122/IM-demo.git/utils"
 )
@@ -27,12 +27,12 @@ func (this *UserProcess) NotifyOnlineOthers(userId int) {
 }
 
 func (this *UserProcess) NotifyOnlineme(userId int) {
-	var mes message.Message
-	mes.Type = message.NotifyUserStatusMesType
+	var mes common.Message
+	mes.Type = common.NotifyUserStatusMesType
 
-	var notifyUserStatusMes message.NotifyUserStatusMes
+	var notifyUserStatusMes common.NotifyUserStatusMes
 	notifyUserStatusMes.UserId = userId
-	notifyUserStatusMes.Status = UserOnline
+	notifyUserStatusMes.Status = common.UserOnline
 
 	//进行序列化
 	data, err := json.Marshal(notifyUserStatusMes)
@@ -60,8 +60,8 @@ func (this *UserProcess) NotifyOnlineme(userId int) {
 }
 
 // 定义一个函数来进行注册信息处理
-func (this *UserProcess) SeverProcessRegister(mes *message.Message) (err error) {
-	var registerMes message.RegisterMes
+func (this *UserProcess) SeverProcessRegister(mes *common.Message) (err error) {
+	var registerMes common.RegisterMes
 	//将mes.Data反序列化获得登录的用户id和pwd所在结构体
 	err = json.Unmarshal([]byte(mes.Data), &registerMes)
 	if err != nil {
@@ -69,9 +69,9 @@ func (this *UserProcess) SeverProcessRegister(mes *message.Message) (err error) 
 		return
 	}
 	//随后根据下面的判断结果，将相关信息发送回客户端
-	var resMes message.Message
-	resMes.Type = message.RegisterResMesType
-	var registerResMes message.RegisterResMes
+	var resMes common.Message
+	resMes.Type = common.RegisterResMesType
+	var registerResMes common.RegisterResMes
 	//随后利用数据库
 	err = model.MyUserDao.Register(&registerMes.User)
 	if err != nil {
@@ -101,7 +101,7 @@ func (this *UserProcess) SeverProcessRegister(mes *message.Message) (err error) 
 		return
 	}
 	//随后将data进行发送
-	//将发送环节封装成一个函数，放在message.go公用文件中
+	//将发送环节封装成一个函数，放在common.go公用文件中
 	tf := &utils.Transfer{
 		Conn: this.Conn,
 	}
@@ -110,8 +110,8 @@ func (this *UserProcess) SeverProcessRegister(mes *message.Message) (err error) 
 }
 
 // 再定义一个函数来进行登录信息处理
-func (this *UserProcess) SeverProcessLogin(mes *message.Message) (err error) {
-	var loginMes message.LoginMes
+func (this *UserProcess) SeverProcessLogin(mes *common.Message) (err error) {
+	var loginMes common.LoginMes
 	//将mes.Data反序列化获得登录的用户id和pwd所在结构体
 	err = json.Unmarshal([]byte(mes.Data), &loginMes)
 	if err != nil {
@@ -119,9 +119,9 @@ func (this *UserProcess) SeverProcessLogin(mes *message.Message) (err error) {
 		return
 	}
 	//随后根据下面的判断结果，将相关信息发送回客户端
-	var resMes message.Message
-	resMes.Type = message.LoginResMesType
-	var loginResMes message.LoginResMes
+	var resMes common.Message
+	resMes.Type = common.LoginResMesType
+	var loginResMes common.LoginResMes
 	////随后利用数据库
 
 	//现在利用redis数据库去验证
@@ -174,7 +174,7 @@ func (this *UserProcess) SeverProcessLogin(mes *message.Message) (err error) {
 		return
 	}
 	//随后将data进行发送
-	//将发送环节封装成一个函数，放在message.go公用文件中
+	//将发送环节封装成一个函数，放在common.go公用文件中
 	tf := &utils.Transfer{
 		Conn: this.Conn,
 	}

@@ -5,7 +5,7 @@ import (
 	"io"
 	"net"
 
-	message "github.com/huangyin1122/IM-demo.git/common"
+	"github.com/huangyin1122/IM-demo.git/common"
 	"github.com/huangyin1122/IM-demo.git/sever/process"
 	"github.com/huangyin1122/IM-demo.git/utils"
 )
@@ -46,29 +46,33 @@ func (this *Processor) process1() {
 }
 
 // 定义一个函数来判断客户端发来的消息是什么类型
-func (this *Processor) SeverProcessMes(mes *message.Message) (err error) {
+func (this *Processor) SeverProcessMes(mes *common.Message) (err error) {
 	switch mes.Type {
-	case message.LoginMesType:
+	case common.LoginMesType:
 		//调用登录系统处理函数
 		up := &process.UserProcess{
 			Conn: this.Conn,
 		}
 		err = up.SeverProcessLogin(mes)
 
-	case message.RegisterMesType:
+	case common.RegisterMesType:
 		//调用注册 系统处理函数
 		up := &process.UserProcess{
 			Conn: this.Conn,
 		}
 		err = up.SeverProcessRegister(mes)
 
-	case message.SmsMesType:
+	case common.SmsMesType:
 		//调用群发信息处理函数，转给其他用户
 		smsProcess := &process.SmsProcess{}
 		smsProcess.SendGroupOther(mes)
-	case message.SmsSingleMesType:
+	case common.SmsSingleMesType:
 		smsProcess := &process.SmsProcess{}
 		smsProcess.SendSingle(mes)
+
+	case common.HistoryMesType: //查询历史消息的类型
+		hp := &process.HistoryProcess{Conn: this.Conn}
+		hp.QueryHistory(mes)
 
 	default:
 		fmt.Println("输入信息类型不存在，请重新输入")

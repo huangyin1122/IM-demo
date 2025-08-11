@@ -6,8 +6,7 @@ import (
 	"sync"
 
 	"github.com/huangyin1122/IM-demo.git/client/model"
-	message "github.com/huangyin1122/IM-demo.git/common"
-	"github.com/huangyin1122/IM-demo.git/sever/process"
+	"github.com/huangyin1122/IM-demo.git/common"
 )
 
 // 客户端维护一个全局map变量来维护在线用户信息
@@ -17,15 +16,15 @@ var (
 )
 
 // 写一个收到信息为在新用户信息类型时的处理函数
-func UpdateOnline(mes message.Message) {
-	var notifyUserStatusMes message.NotifyUserStatusMes
+func UpdateOnline(mes common.Message) {
+	var notifyUserStatusMes common.NotifyUserStatusMes
 	err := json.Unmarshal([]byte(mes.Data), &notifyUserStatusMes)
 	if err != nil {
 		fmt.Println("Unmarshal([]byte(mes.Data) , notifyUserStatusMes) err =", err)
 		return
 	}
-	if notifyUserStatusMes.Status == process.UserOnline {
-		user := &message.User{
+	if notifyUserStatusMes.Status == common.UserOnline {
+		user := &common.User{
 			UserId:     notifyUserStatusMes.UserId,
 			UserStatus: notifyUserStatusMes.Status,
 		}
@@ -45,8 +44,8 @@ func OutputOnline() {
 }
 
 // 创建一个函数显示收到的群发信息
-func OutGroupSendNews(mes message.Message) {
-	var smsMes message.SmsMes
+func OutGroupSendNews(mes common.Message) {
+	var smsMes common.SmsMes
 	err := json.Unmarshal([]byte(mes.Data), &smsMes)
 	if err != nil {
 		fmt.Println("json.Unmarshal(mes.Data , &smsMes) err=", err)

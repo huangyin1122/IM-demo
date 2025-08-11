@@ -1,4 +1,4 @@
-package message
+package common
 
 //定义错误码
 const (

@@ -5,6 +5,7 @@ import (
 	"net"
 	"sync"
 
+	"github.com/huangyin1122/IM-demo.git/common"
 	"github.com/huangyin1122/IM-demo.git/config"
 	"github.com/huangyin1122/IM-demo.git/sever/model"
 )
@@ -25,7 +26,8 @@ func main() {
 		fmt.Println("获取配置失败")
 		return
 	}
-	initClientPool()
+	initClientPool()   //初始化Redis
+	common.InitMySQL() //初始化 MySQL
 	//对MyUserDao的初始化
 	initUserDao()
 	//提示信息

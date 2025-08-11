@@ -6,4 +6,4 @@ redis:
   password: ""            # Redis密码
   db: 0                   # Redis数据库编号
 mysql:
-  dsn: "root:123456@tcp(localhost:3306)/im_db?charset=utf8mb4"  # MySQL连接信息
+  dsn: "root:12345@tcp(127.0.0.1:3306)/im_demo?charset=utf8mb4&parseTime=True&loc=Local"  # MySQL连接信息

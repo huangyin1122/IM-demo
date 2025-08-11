@@ -6,8 +6,7 @@ import (
 	"net"
 
 	"github.com/huangyin1122/IM-demo.git/client/model"
-	message "github.com/huangyin1122/IM-demo.git/common"
-	"github.com/huangyin1122/IM-demo.git/sever/process"
+	"github.com/huangyin1122/IM-demo.git/common"
 	"github.com/huangyin1122/IM-demo.git/utils"
 )
 
@@ -17,10 +16,10 @@ type UserProcess struct {
 
 //客户端维护一个全局map变量来维护在线用户信息
 // var(
-// 	onlineUsers map[int]*message.User
+// 	onlineUsers map[int]*common.User
 // )
 // func init(){
-// 	onlineUsers = make(map[int]*message.User , 20)
+// 	onlineUsers = make(map[int]*common.User , 20)
 // }
 
 // 定义一个注册所用的函数
@@ -28,19 +27,19 @@ func (this *UserProcess) Register(userId int, userPwd string, userName string) (
 	//首先先连接到服务器
 	conn, err := net.Dial("tcp", "localhost:8889")
 	if err != nil {
-		fmt.Printf("Dial err=", err)
+		fmt.Println("Dial err=", err)
 	}
 	//一定记得延时关闭
 	defer conn.Close()
 	tf := &utils.Transfer{
 		Conn: conn,
 	}
-	//创建一个message结构体
-	var mes message.Message
-	mes.Type = message.RegisterMesType
+	//创建一个Message结构体
+	var mes common.Message
+	mes.Type = common.RegisterMesType
 
 	//定义一个未经处理的信息的结构体
-	var registerMes message.RegisterMes
+	var registerMes common.RegisterMes
 	registerMes.User.UserId = userId
 	registerMes.User.UserPwd = userPwd
 	registerMes.User.UserName = userName
@@ -52,7 +51,7 @@ func (this *UserProcess) Register(userId int, userPwd string, userName string) (
 		return
 	}
 	mes.Data = string(data)
-	//对整个message进行序列化，然后发送给服务器
+	//对整个common进行序列化，然后发送给服务器
 	data, err = json.Marshal(mes)
 	if err != nil {
 		fmt.Println("json.Marshal(mes) err=", err)
@@ -69,11 +68,11 @@ func (this *UserProcess) Register(userId int, userPwd string, userName string) (
 
 	mes, err = tf.Readpkg()
 	if err != nil {
-		fmt.Println("message.Readpkg(conn) err=", err)
+		fmt.Println("common.Readpkg(conn) err=", err)
 		return
 	}
 
-	var registerResMes message.RegisterResMes
+	var registerResMes common.RegisterResMes
 	err = json.Unmarshal([]byte(mes.Data), &registerResMes)
 	if err != nil {
 		fmt.Println("json.Unmarshal([]byte(mes.Data) , &registerResMes err=", err)
@@ -89,13 +88,13 @@ func (this *UserProcess) Register(userId int, userPwd string, userName string) (
 }
 
 // 这是一个登录所用的函数
-func (this *UserProcess) Login(userId int, userPwd string) message.Result {
+func (this *UserProcess) Login(userId int, userPwd string) common.Result {
 
 	//首先先连接到服务器
 	conn, err := net.Dial("tcp", "localhost:8889")
 	if err != nil {
-		return message.Result{
-			Code: message.ErrCodeConnFailed,
+		return common.Result{
+			Code: common.ErrCodeConnFailed,
 			Msg:  "连接建立失败" + err.Error(),
 		}
 	}
@@ -105,30 +104,30 @@ func (this *UserProcess) Login(userId int, userPwd string) message.Result {
 		Conn: conn,
 	}
 
-	//创建一个message结构体
-	var mes message.Message
-	mes.Type = message.LoginMesType
+	//创建一个Message结构体
+	var mes common.Message
+	mes.Type = common.LoginMesType
 
 	//定义一个未经处理的信息的结构体
-	var loginMes message.LoginMes
+	var loginMes common.LoginMes
 	loginMes.UserId = userId
 	loginMes.UserPwd = userPwd
 
 	//进行序列化,此时得到的data数据格式为[]byte
 	data, err := json.Marshal(loginMes)
 	if err != nil {
-		return message.Result{
-			Code: message.ErrCodeUnknown,
+		return common.Result{
+			Code: common.ErrCodeUnknown,
 			Msg:  err.Error(),
 		}
 	}
 	mes.Data = string(data)
 
-	//对整个message进行序列化，然后发送给服务器
+	//对整个common进行序列化，然后发送给服务器
 	data, err = json.Marshal(mes)
 	if err != nil {
-		return message.Result{
-			Code: message.ErrCodeUnknown,
+		return common.Result{
+			Code: common.ErrCodeUnknown,
 			Msg:  err.Error(),
 		}
 	}
@@ -161,17 +160,17 @@ func (this *UserProcess) Login(userId int, userPwd string) message.Result {
 	// }
 	mes, err = tf.Readpkg()
 	if err != nil {
-		return message.Result{
-			Code: message.ErrCodeUnknown,
+		return common.Result{
+			Code: common.ErrCodeUnknown,
 			Msg:  err.Error(),
 		}
 	}
 
-	var loginResMes message.LoginResMes
+	var loginResMes common.LoginResMes
 	err = json.Unmarshal([]byte(mes.Data), &loginResMes)
 	if err != nil {
-		return message.Result{
-			Code: message.ErrCodeUnknown,
+		return common.Result{
+			Code: common.ErrCodeUnknown,
 			Msg:  err.Error(),
 		}
 	}
@@ -200,14 +199,14 @@ func (this *UserProcess) Login(userId int, userPwd string) message.Result {
 		}
 		fmt.Printf("\n\n")
 		//这里创建一个sunc.map,用来在客户端存储在线用户信息
-		// onlineUsers := make(map[int]*message.User , 20)
+		// onlineUsers := make(map[int]*common.User , 20)
 		for _, id := range loginResMes.UsersId {
 			if id == userId {
 				continue
 			}
-			value := &message.User{
+			value := &common.User{
 				UserId:     id,
-				UserStatus: process.UserOnline,
+				UserStatus: common.UserOnline,
 			}
 			onlineUsers.Store(id, value)
 		}
@@ -219,5 +218,5 @@ func (this *UserProcess) Login(userId int, userPwd string) message.Result {
 		}
 	}
 
-	return message.Result{Code: 0}
+	return common.Result{Code: 0}
 }

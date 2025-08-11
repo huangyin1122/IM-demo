@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/go-redis/redis/v8" //引入redis包
-	message "github.com/huangyin1122/IM-demo.git/common"
+	"github.com/huangyin1122/IM-demo.git/common"
 )
 
 var (
@@ -84,7 +84,7 @@ func (this *UserDao) Login(userId int, userPwd string) (user *User, err error) {
 }
 
 // 3.定义一个注册函数
-func (this *UserDao) Register(user *message.User) (err error) {
+func (this *UserDao) Register(user *common.User) (err error) {
 	_, err = this.getUserById(user.UserId)
 	if err == nil {
 		err = ERROR_USER_EXISTS

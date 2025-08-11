@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"net"
 
-	message "github.com/huangyin1122/IM-demo.git/common"
+	"github.com/huangyin1122/IM-demo.git/common"
 )
 
 type Transfer struct {
@@ -14,7 +14,7 @@ type Transfer struct {
 	Buf  [8096]byte
 }
 
-func (this *Transfer) Readpkg() (mes message.Message, err error) {
+func (this *Transfer) Readpkg() (mes common.Message, err error) {
 	//读取客户端发送的信息
 	//首先读取发送的信息长度信息
 	// var buf []byte
